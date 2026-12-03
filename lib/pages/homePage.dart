@@ -14,8 +14,9 @@ import 'package:flutter_application_1/utils/updateDailyGoals.dart';
 class HomePage extends StatefulWidget {
   
   Database db;
+  DateTime date;
 
-  HomePage({super.key, required this.db});
+  HomePage({super.key, required this.db, required this.date});
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -35,13 +36,12 @@ class _HomePageState extends State<HomePage> {
 
   @override
   void initState() {
-    DateTime now = DateTime.now();
-    DateTime nowNormal = DateTime(now.year, now.month, now.day);
+    DateTime dateYMD = DateTime(widget.date.year, widget.date.month, widget.date.day);
 
-    List value = widget.db.days.putIfAbsent(nowNormal, () => []);
-    today = DayData.createEaten(nowNormal, value);
+    List value = widget.db.days.putIfAbsent(dateYMD, () => []);
+    today = DayData.createEaten(dateYMD, value);
     
-    widget.db.updateDayDatabase();
+    //widget.db.updateDayDatabase();
     super.initState();
   }
 
@@ -53,7 +53,6 @@ class _HomePageState extends State<HomePage> {
 
     setState((){
       List toAddIng = [];
-      List toAddRec = [];
 
       //ChosenIngredients contains indeces of ingredients
       for(int i in chosenIngredients){
@@ -180,6 +179,27 @@ class _HomePageState extends State<HomePage> {
     today = DayData.createEaten(nowNormal, widget.db.days[nowNormal]);
   }
 
+
+  void goBackTime(){
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute<void>(
+        builder: (BuildContext context) => HomePage(db: widget.db, date: DateTime(today.date.year, today.date.month, today.date.day - 1)),
+      ),
+     );
+  }
+
+  void goForwardTime(){
+    if(today.date.day + 1 > new DateTime.now().day) return;
+    
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute<void>(
+        builder: (BuildContext context) => HomePage(db: widget.db, date: DateTime(today.date.year, today.date.month, today.date.day + 1)),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -193,7 +213,20 @@ class _HomePageState extends State<HomePage> {
           mainAxisAlignment: MainAxisAlignment.center, 
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            SizedBox(height: 50),
+            SizedBox(height: 20),
+
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                MaterialButton(onPressed: goBackTime, 
+                  child: Icon(Icons.arrow_back_ios_new_rounded)),
+                Text("${today.date.year}-${today.date.month}-${today.date.day}"),
+                MaterialButton(onPressed: goForwardTime,
+                child: Icon(Icons.arrow_forward_ios_rounded))
+            ]),
+
+            SizedBox(height: 20),
+          
 
             Text("Calories ${today.calories} / ${widget.db.caloriesGoal}"),
             Padding(

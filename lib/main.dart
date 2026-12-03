@@ -49,7 +49,7 @@ class _MyAppState extends State<MyApp> {
       theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.tealAccent,)),
       home: Scaffold(
         //Load one of the Pages
-        body: [HomePage(db: db), FoodPage(db: db),][currentPageIndex],
+        body: [HomePage(db: db, date: new DateTime.now(),), FoodPage(db: db),][currentPageIndex],
         
         bottomNavigationBar: NavigationBar(
           destinations: [
