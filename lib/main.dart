@@ -25,6 +25,7 @@ class _MyAppState extends State<MyApp> {
   final myBox = Hive.box('myBox');
   Database db = Database();
   int currentPageIndex = 0;
+  final _navKeys = [GlobalKey<NavigatorState>(), GlobalKey<NavigatorState>()];
 
   //Initialising the Database if it`s the first time opening the app
   @override
@@ -49,8 +50,14 @@ class _MyAppState extends State<MyApp> {
       theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.tealAccent,)),
       home: Scaffold(
         //Load one of the Pages
-        body: [HomePage(db: db, date: new DateTime.now(),), FoodPage(db: db),][currentPageIndex],
-        
+        body: Navigator(
+          key: ValueKey(currentPageIndex),
+          onGenerateRoute: (_) => MaterialPageRoute(
+            builder: (_) => currentPageIndex == 0
+                ? HomePage(db: db, date: DateTime.now())
+                : FoodPage(db: db),
+          ),
+        ),
         bottomNavigationBar: NavigationBar(
           destinations: [
             NavigationDestination(icon: Icon(Icons.home), label: 'Home'),

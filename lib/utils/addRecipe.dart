@@ -12,11 +12,12 @@ class InputRecipe extends StatefulWidget {
   final List ingredients;
   final TextEditingController nameController;
   final List<TextEditingController> weightControllers;
+  final BuildContext context;
   List<int> isChecked;
   //List of indexes of those ingredients, that have to be shown under the SearchBar
   List<int> showIngredientIndex = []; 
 
-  final void Function(List<int>, List<TextEditingController>) onSave;
+  final void Function(List<int>, List<TextEditingController>, BuildContext) onSave;
   final VoidCallback onCancel;
 
 
@@ -24,6 +25,7 @@ class InputRecipe extends StatefulWidget {
   required this.ingredients, 
   required this.nameController, 
   required this.weightControllers,
+  required this.context,
   required this.isChecked, 
   required this.onSave, 
   required this.onCancel}){
@@ -90,7 +92,7 @@ class _InputRecipeState extends State<InputRecipe> {
               children: [
                 MaterialButton(
                   color: Theme.of(context).primaryColor,
-                  onPressed: () => widget.onSave(widget.isChecked, widget.weightControllers),
+                  onPressed: () => widget.onSave(widget.isChecked, widget.weightControllers, widget.context),
                   child: Text("Save"),
                 ),
                 

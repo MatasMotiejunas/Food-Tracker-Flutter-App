@@ -52,7 +52,7 @@ class _FoodPageState extends State<FoodPage> {
   }
 
 
-  void saveNewIngredient(){
+  void saveNewIngredient(BuildContext dialogContext){
     setState(() {
       String name = nameController.text;
       String calories = caloriesController.text;
@@ -71,12 +71,12 @@ class _FoodPageState extends State<FoodPage> {
 
       clearIngredientControllers();
     });
-    Navigator.of(context).pop();
+    Navigator.of(dialogContext).pop();
     widget.db.updateFoodDatabase();
   }
 
 
-  void saveNewRecipe(List<int> chosenIngredients, List<TextEditingController> weightControllers){
+  void saveNewRecipe(List<int> chosenIngredients, List<TextEditingController> weightControllers, BuildContext dialogContext){
     //If no ingredients were chosen. Stays in the Dialog window
     if (chosenIngredients.isEmpty) return; 
 
@@ -106,14 +106,11 @@ class _FoodPageState extends State<FoodPage> {
       
     });
 
-    Navigator.of(context).pop();
+    Navigator.of(dialogContext).pop();
     widget.db.updateFoodDatabase();
   }
 
-  void onCancel () {
-    Navigator.of(context).pop();
-    clearIngredientControllers();
-  }
+
 
   void handleSelection(String value){
     setState(() {
@@ -192,7 +189,7 @@ class _FoodPageState extends State<FoodPage> {
               //Ingredient
               onPressed: () {showDialog(
                 context: context,
-                builder: (context){
+                builder: (dialogContext){
                   //Dialog to add an Ingredient
                   return InputIngredient(
                     nameController: nameController,
@@ -201,8 +198,11 @@ class _FoodPageState extends State<FoodPage> {
                     fatController: fatController,
                     carbsController: carbsController,
                     fiberController: fiberController,
-                    onSave: saveNewIngredient,
-                    onCancel: onCancel,
+                    onSave: (){saveNewIngredient(dialogContext);},
+                    onCancel:  () {
+                      Navigator.of(dialogContext).pop();
+                      clearIngredientControllers();
+                    },
                   );
                 }
               );}, 
@@ -210,7 +210,7 @@ class _FoodPageState extends State<FoodPage> {
             ) : FloatingActionButton(onPressed: () => {showDialog(
               //Recipe
               context: context,
-              builder: (context){
+              builder: (dialogContext){
                 //List for the Checkboxes
                 List<int> isChecked = [];
                 //Dialog to add a Recipe
@@ -219,10 +219,11 @@ class _FoodPageState extends State<FoodPage> {
                   isChecked: isChecked, 
                   nameController: recipeNameController, 
                   weightControllers: generateControllers(widget.db.ingredientList.length),
+                  context: dialogContext,
                   onSave: saveNewRecipe,
                   onCancel: (){
                     recipeNameController.clear(); 
-                    Navigator.of(context).pop();}
+                    Navigator.of(dialogContext).pop();}
                   );
               }
               
