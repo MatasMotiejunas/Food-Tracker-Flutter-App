@@ -10,6 +10,7 @@ class AddToDay extends StatefulWidget {
   final List ingredients;
   final List recipes;
   final List<TextEditingController> weightControllers;
+  final BuildContext context;
   List<int> isCheckedIng = [];
   List<int> isCheckedRec = [];
   List<int> showIngredientIndex = []; 
@@ -17,13 +18,14 @@ class AddToDay extends StatefulWidget {
 
   String selected = "Ingredients";
 
-  final void Function(List<int>, List<TextEditingController>, List<int>) onSave;
+  final void Function(List<int>, List<TextEditingController>, List<int>, BuildContext) onSave;
   final VoidCallback onCancel;
 
   AddToDay({super.key, 
   required this.ingredients,
   required this.recipes,
   required this.weightControllers,
+  required this.context,
   required this.onSave,
   required this.onCancel}){
     showIngredientIndex = List.generate(ingredients.length, (i) => i);
@@ -107,7 +109,7 @@ class _AddToDayState extends State<AddToDay> {
               children: [
                 MaterialButton(
                   color: Theme.of(context).primaryColor,
-                  onPressed: () => widget.onSave(widget.isCheckedIng, widget.weightControllers, widget.isCheckedRec),
+                  onPressed: () => widget.onSave(widget.isCheckedIng, widget.weightControllers, widget.isCheckedRec, widget.context),
                   child: Text("Save"),
                 ),
                 

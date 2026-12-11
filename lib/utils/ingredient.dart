@@ -21,25 +21,40 @@ class Ingredient extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(25), //outter Padding
-      child: Container(
-        padding: const EdgeInsets.all(20), //inner Padding
-        decoration: BoxDecoration(
-          color: Colors.green,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Row(children:[
-            Text("$name \n Calories: $caloriesPer100g \n Protein: $proteinPer100g \n Fat: $fatPer100g \n Carbs: $carbsPer100g \n Fiber: $fiberPer100g\n Weight: $weight"),
-            GestureDetector(
-              onTap: () => removeIngredient(name, weight),
-              child: Container(
-                padding: EdgeInsets.all(5),
-                color:  Colors.red[300],
-                child: Text("X"),
+    return GestureDetector(
+      onTap: (){showDialog(
+        context: context, 
+        builder: (dialogContext){
+          return AlertDialog(
+            backgroundColor: Colors.amberAccent,
+            content: weight == 0 ? Text("$name \nCalories: $caloriesPer100g \nProtein: $proteinPer100g \nFat: $fatPer100g \nCarbs: $carbsPer100g \nFiber: $fiberPer100g") 
+            : Text("$name \nCalories: $caloriesPer100g \nProtein: $proteinPer100g \nFat: $fatPer100g \nCarbs: $carbsPer100g \nFiber: $fiberPer100g \nWeight: $weight"),
+          );
+        });},
+      child: Padding(
+        padding: const EdgeInsets.all(25), //outter Padding
+        child: Container(
+          padding: const EdgeInsets.all(20), //inner Padding
+          decoration: BoxDecoration(
+            color: Colors.green,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children:[
+              weight == 0 ? Text(name) : Text("$name  \n$weight"),
+              
+              GestureDetector(
+                onTap: () => removeIngredient(name, weight),
+                child: Container(
+                  width: 25,
+                  height: 25,
+                  color:  Colors.red[300],
+                  child: Center(child: Text("X")),
+                ),
               ),
-            ),
-            ]),
+              ]),
+        ),
       ),
     );
   }

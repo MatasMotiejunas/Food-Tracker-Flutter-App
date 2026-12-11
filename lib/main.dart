@@ -59,6 +59,7 @@ class _MyAppState extends State<MyApp> {
           ),
         ),
         bottomNavigationBar: NavigationBar(
+          backgroundColor: Colors.teal,
           destinations: [
             NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
             NavigationDestination(icon: Icon(Icons.list), label: 'Food'),

@@ -36,42 +36,57 @@ class Recipe extends StatelessWidget {
   //Build a list with only the names, calories and weight of the Ingredients
   //Firs element is the name and calories of the Recipe
   List<Text> ingredientNames(){
-    List<Text> names = [Text("$name: Cal = $calories")];
+    List<Text> names = [Text(name)];
     for(var ing in ingredients) {
       var nm = ing[NAME];
       var cal = ing[CALORIES] * ing[WEIGHT] / 100;
       cal = double.parse(cal.toStringAsFixed(1));
       var weight = ing[WEIGHT];
-      names.add(Text("$nm Cal = $cal, weight = $weight"));
+      names.add(Text("$nm  $weight g"));
     }
     return names;
   }
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(25), //outter Padding
-      child: Container(
-        padding: const EdgeInsets.all(20), //inner Padding
-        decoration: BoxDecoration(
-          color: Colors.green,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Row(children: [
-            Column(
-              children: ingredientNames(),
-            ),
-
-            GestureDetector(
-              onTap: () => removeRecipe(name),
-              child: Container(
-                padding: EdgeInsets.all(5),
-                color:  Colors.red[300],
-                child: Text("X"),
+    return GestureDetector(
+      onTap: (){showDialog(
+        context: context, 
+        builder: (dialogContext){
+          return AlertDialog(
+            backgroundColor: Colors.amberAccent,
+            content: Text("$name \nCalories: $calories \nProtein: $protein \nFat: $fat \nCarbs: $carbs \nFiber: $fiber"),
+          );
+        });
+         
+      },
+      child: Padding(
+        padding: const EdgeInsets.all(25), //outter Padding
+        child: Container(
+          padding: const EdgeInsets.all(20), //inner Padding
+          decoration: BoxDecoration(
+            color: Colors.green,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Column(
+                children: ingredientNames(),
               ),
-            ),
-          ]
-        )
+      
+              GestureDetector(
+                onTap: () => removeRecipe(name),
+                child: Container(
+                  width: 25,
+                  height: 25,
+                  color:  Colors.red[300],
+                  child: Center(child: Text("X")),
+                ),
+              ),
+            ]
+          )
+        ),
       ),
     );
   }

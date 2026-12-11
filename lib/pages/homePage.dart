@@ -45,7 +45,7 @@ class _HomePageState extends State<HomePage> {
     super.initState();
   }
 
-  void addIngredientsAndRecipes(List<int> chosenIngredients, List<TextEditingController> weightControllers, List<int> chosenRecipes){
+  void addIngredientsAndRecipes(List<int> chosenIngredients, List<TextEditingController> weightControllers, List<int> chosenRecipes, BuildContext dialogContext){
     //If no ingredients were chosen. Stays in the Dialog window
     if (chosenIngredients.isEmpty && chosenRecipes.isEmpty) return; 
 
@@ -89,13 +89,13 @@ class _HomePageState extends State<HomePage> {
     });
 
     if(zeroWeight) return;
-    Navigator.of(context).pop();
+    Navigator.of(dialogContext).pop();
     widget.db.days.update(today.date, (value) => today.eaten, ifAbsent: () => []);
     widget.db.updateDayDatabase();
   }
 
 
-  void saveGoals(){
+  void saveGoals(BuildContext dialogContext){
     setState(() {
       int calories = int.tryParse(caloriesGoalController.text)?? -1; 
       int protein = int.tryParse(proteinGoalController.text)?? -1;
@@ -120,15 +120,10 @@ class _HomePageState extends State<HomePage> {
       }
       clearControllers();
     });
-    Navigator.of(context).pop();
+    Navigator.of(dialogContext).pop();
     widget.db.updateFoodDatabase();
   }
 
-
-  void onCancel(){
-    Navigator.of(context).pop();
-    clearControllers();
-  }
 
   void clearControllers(){
     caloriesGoalController.clear();
@@ -254,19 +249,25 @@ class _HomePageState extends State<HomePage> {
               child: LinearProgressIndicator(value: today.fiber/widget.db.fiberGoal),
             ),      
             
-            
+
+            SizedBox(height: 10),
+
             MaterialButton(
               onPressed: () {showDialog(
                 context: context,
-                builder: (context){
+                builder: (dialogContext){
                   return UpdateGoals(
                     caloriesGoalController: caloriesGoalController,
                     proteinGoalController: proteinGoalController,
                     fatGoalController: fatGoalController,
                     carbsGoalController: carbsGoalController,
                     fiberGoalController: fiberGoalController,
+                    dialogContext: dialogContext,
                     onSave: saveGoals,
-                    onCancel: onCancel,
+                    onCancel: (){
+                        Navigator.of(dialogContext).pop();
+                        clearControllers();
+                    },
                   );
                 }, );},
               
@@ -286,14 +287,15 @@ class _HomePageState extends State<HomePage> {
       floatingActionButton: FloatingActionButton(onPressed: (){
         showDialog(
           context: context,
-          builder: (context) {
+          builder: (dialogContext) {
             return AddToDay(
               ingredients: widget.db.ingredientList, 
               recipes: widget.db.recipeList,
               weightControllers: generateControllers(widget.db.ingredientList.length),  
               onSave: addIngredientsAndRecipes,
+              context: dialogContext,
               onCancel: (){
-                Navigator.of(context).pop();
+                Navigator.of(dialogContext).pop();
               });
           }
         );

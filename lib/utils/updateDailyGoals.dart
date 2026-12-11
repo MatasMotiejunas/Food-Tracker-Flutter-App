@@ -7,8 +7,9 @@ class UpdateGoals extends StatelessWidget {
   final TextEditingController fatGoalController;
   final TextEditingController carbsGoalController;
   final TextEditingController fiberGoalController; 
+  final BuildContext dialogContext;
 
-  final VoidCallback onSave;
+  final void Function(BuildContext) onSave;
   final VoidCallback onCancel;
 
   const UpdateGoals({super.key,
@@ -17,6 +18,7 @@ class UpdateGoals extends StatelessWidget {
   required this.fatGoalController, 
   required this.carbsGoalController,
   required this.fiberGoalController, 
+  required this.dialogContext,
   required this.onSave,
   required this.onCancel});
 
@@ -88,7 +90,7 @@ class UpdateGoals extends StatelessWidget {
               children: [
                 MaterialButton(
                   color: Theme.of(context).primaryColor,
-                  onPressed: onSave,
+                  onPressed: (){onSave(dialogContext);},
                   child: Text("Save"),
                 ),
                 

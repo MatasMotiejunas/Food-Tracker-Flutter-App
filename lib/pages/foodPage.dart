@@ -150,18 +150,14 @@ class _FoodPageState extends State<FoodPage> {
     widget.db.updateFoodDatabase();
   }
 
-  void resetHive(){
-    setState(() {
-      myBox.clear();
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.teal[50],
+      backgroundColor: Colors.tealAccent[100],
       appBar: AppBar(
         title: Text("Ingredients and Recipes"),
+
         backgroundColor: Theme.of(context).colorScheme.primary,
       ),
       body: Column(
@@ -176,6 +172,8 @@ class _FoodPageState extends State<FoodPage> {
               SelectButton(text: "Recipes", selectedText: selected, changeSelected: handleSelection,),
             ],
           ),
+
+          SizedBox(height: 10),
           
           //Show the chosen List
           selected == "Ingredients" ? 
@@ -230,10 +228,6 @@ class _FoodPageState extends State<FoodPage> {
             )},
             child: Icon(Icons.add),
             ),
-            persistentFooterButtons: [
-              MaterialButton(onPressed: resetHive,
-              child: Text("Clear Hive"),),
-            ],
 
     );
   }
