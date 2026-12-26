@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/constants/visual.dart';
 
 //
 // Ingredient card design
@@ -26,9 +27,22 @@ class Ingredient extends StatelessWidget {
         context: context, 
         builder: (dialogContext){
           return AlertDialog(
-            backgroundColor: Colors.amberAccent,
-            content: weight == 0 ? Text("$name \nCalories: $caloriesPer100g \nProtein: $proteinPer100g \nFat: $fatPer100g \nCarbs: $carbsPer100g \nFiber: $fiberPer100g") 
-            : Text("$name \nCalories: $caloriesPer100g \nProtein: $proteinPer100g \nFat: $fatPer100g \nCarbs: $carbsPer100g \nFiber: $fiberPer100g \nWeight: $weight"),
+            backgroundColor: WINDOW,
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(name, style: TextStyle(fontWeight: FontWeight.bold)),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: 
+                    weight == 0 ? [Text("Calories: \nProtein: \nFat: \nCarbs: \nFiber:"), Text("$caloriesPer100g \n$proteinPer100g \n$fatPer100g \n$carbsPer100g \n$fiberPer100g") ]
+                    : [Text("Calories: \nProtein: \nFat: \nCarbs: \nFiber: \nWeight:"), Text("$caloriesPer100g \n$proteinPer100g \n$fatPer100g \n$carbsPer100g \n$fiberPer100g \n$weight")],
+                  
+                )
+              ],
+            )
+            
           );
         });},
       child: Padding(
@@ -36,20 +50,20 @@ class Ingredient extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(20), //inner Padding
           decoration: BoxDecoration(
-            color: Colors.green,
+            color: ELEMENT,
             borderRadius: BorderRadius.circular(12),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children:[
-              weight == 0 ? Text(name) : Text("$name  \n$weight"),
+              weight == 0 ? Text(name, style: TextStyle(color: Colors.white)) : Text("$name  \n$weight g", style: TextStyle(color: Colors.white)),
               
               GestureDetector(
                 onTap: () => removeIngredient(name, weight),
                 child: Container(
                   width: 25,
                   height: 25,
-                  color:  Colors.red[300],
+                  color:  DELETE,
                   child: Center(child: Text("X")),
                 ),
               ),

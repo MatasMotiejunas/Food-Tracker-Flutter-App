@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/constants/visual.dart';
 import 'package:flutter_application_1/utils/IngList.dart';
-import 'package:flutter_application_1/utils/constants.dart';
+import 'package:flutter_application_1/constants/constants.dart';
 import 'package:flutter_application_1/utils/recipeList.dart';
 import 'package:flutter_application_1/utils/searchBar.dart';
 import 'package:flutter_application_1/utils/selectedButton.dart';
@@ -75,14 +76,15 @@ class _AddToDayState extends State<AddToDay> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      backgroundColor: Colors.amberAccent,
+      backgroundColor: WINDOW,
       content: Container(
         height: 400,
         width: 250,
-        color: Colors.green,
+        color: WINDOW,
         child: Column(
           children: [
             Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children:[
                 SelectButton(text: "Ingredients", selectedText: widget.selected, changeSelected: changeSelected),
                 SelectButton(text: "Recipes", selectedText: widget.selected, changeSelected: changeSelected),
@@ -108,7 +110,7 @@ class _AddToDayState extends State<AddToDay> {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 MaterialButton(
-                  color: Theme.of(context).primaryColor,
+                  color: BUTTON,
                   onPressed: () => widget.onSave(widget.isCheckedIng, widget.weightControllers, widget.isCheckedRec, widget.context),
                   child: Text("Save"),
                 ),
@@ -116,7 +118,7 @@ class _AddToDayState extends State<AddToDay> {
                 const SizedBox(width: 5),
 
                 MaterialButton(
-                  color: Theme.of(context).primaryColor,
+                  color: BUTTON,
                   onPressed: widget.onCancel,
                   child: Text("Cancel"),
                 ),

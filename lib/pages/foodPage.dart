@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/constants/visual.dart';
 import 'package:flutter_application_1/data/database.dart';
 import 'package:flutter_application_1/utils/addIngredient.dart';
 import 'package:flutter_application_1/utils/addRecipe.dart';
-import 'package:flutter_application_1/utils/constants.dart';
+import 'package:flutter_application_1/constants/constants.dart';
 import 'package:flutter_application_1/utils/functions.dart';
 import 'package:flutter_application_1/utils/ingredientSubpage.dart';
 import 'package:flutter_application_1/utils/recipeSubpage.dart';
@@ -154,11 +155,11 @@ class _FoodPageState extends State<FoodPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.tealAccent[100],
+      backgroundColor: SCAFFOLD,
       appBar: AppBar(
         title: Text("Ingredients and Recipes"),
 
-        backgroundColor: Theme.of(context).colorScheme.primary,
+        backgroundColor: BAR,
       ),
       body: Column(
         children: [
@@ -204,6 +205,7 @@ class _FoodPageState extends State<FoodPage> {
                   );
                 }
               );}, 
+              backgroundColor: BUTTON,
               child: Icon(Icons.add),
             ) : FloatingActionButton(onPressed: () => {showDialog(
               //Recipe
@@ -226,6 +228,7 @@ class _FoodPageState extends State<FoodPage> {
               }
               
             )},
+            backgroundColor: BUTTON,
             child: Icon(Icons.add),
             ),
 

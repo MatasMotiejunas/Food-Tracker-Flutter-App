@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/constants/visual.dart';
 import 'package:flutter_application_1/data/database.dart';
 import 'package:flutter_application_1/utils/addToDay.dart';
-import 'package:flutter_application_1/utils/constants.dart';
+import 'package:flutter_application_1/constants/constants.dart';
 import 'package:flutter_application_1/utils/dayData.dart';
 import 'package:flutter_application_1/utils/functions.dart';
 import 'package:flutter_application_1/utils/showEaten.dart';
@@ -198,9 +199,9 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.tealAccent[100],
+      backgroundColor: SCAFFOLD,
       appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.primary,
+        backgroundColor: BAR,
         title: Text("Home Page"),
       ),
       body: Center(
@@ -271,7 +272,7 @@ class _HomePageState extends State<HomePage> {
                   );
                 }, );},
               
-              color: Colors.lightGreen,
+              color: BUTTON,
               child: Text("Change Goals"),),
 
 
@@ -301,6 +302,7 @@ class _HomePageState extends State<HomePage> {
         );
 
         },
+        backgroundColor: BUTTON,
         child: Icon(Icons.add)),
     );
   }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/constants/visual.dart';
 
 //
 // Button for choosing something
@@ -22,7 +23,11 @@ class SelectButton extends StatelessWidget {
       onTap: () => changeSelected(text),
       child: Container(
         padding: EdgeInsets.all(5),
-        color: text == selectedText ? Colors.lightGreen[700] : Colors.lightGreen[400],
+        decoration: BoxDecoration(
+          color: text == selectedText ? SELECTED : BUTTON,
+          border: Border.all(width: 2, color: SELECTED),
+          borderRadius: BorderRadius.circular(5),
+        ),
         child: Text(text),
       ),
     );

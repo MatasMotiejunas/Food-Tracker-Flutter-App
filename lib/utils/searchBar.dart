@@ -15,7 +15,7 @@ class MySearchBar extends StatelessWidget {
       padding: EdgeInsets.all(8.0),
       child: SearchBar(
         leading: Icon(Icons.search),
-        hintText: "Search ingredient",
+        hintText: "Search",
         // Called every time a new charcater is written/deleted
         onChanged: (value) => check(value),
       ));

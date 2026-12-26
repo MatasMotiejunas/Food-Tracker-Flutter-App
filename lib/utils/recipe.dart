@@ -1,5 +1,6 @@
 import "package:flutter/material.dart";
-import "package:flutter_application_1/utils/constants.dart";
+import "package:flutter_application_1/constants/constants.dart";
+import "package:flutter_application_1/constants/visual.dart";
 
 //
 // Recipe card Design
@@ -36,13 +37,13 @@ class Recipe extends StatelessWidget {
   //Build a list with only the names, calories and weight of the Ingredients
   //Firs element is the name and calories of the Recipe
   List<Text> ingredientNames(){
-    List<Text> names = [Text(name)];
+    List<Text> names = [Text(name, style: TextStyle(color: Colors.white,))];
     for(var ing in ingredients) {
       var nm = ing[NAME];
       var cal = ing[CALORIES] * ing[WEIGHT] / 100;
       cal = double.parse(cal.toStringAsFixed(1));
       var weight = ing[WEIGHT];
-      names.add(Text("$nm  $weight g"));
+      names.add(Text("$nm  $weight g", style: TextStyle(color: Colors.white,)));
     }
     return names;
   }
@@ -54,8 +55,23 @@ class Recipe extends StatelessWidget {
         context: context, 
         builder: (dialogContext){
           return AlertDialog(
-            backgroundColor: Colors.amberAccent,
-            content: Text("$name \nCalories: $calories \nProtein: $protein \nFat: $fat \nCarbs: $carbs \nFiber: $fiber"),
+            backgroundColor: WINDOW,
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(name, style: TextStyle(fontWeight: FontWeight.bold)),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: 
+                    [
+                      Text("Calories: \nProtein: \nFat: \nCarbs: \nFiber:"), Text("$calories \n$protein \n$fat \n$carbs \n$fiber") 
+                    ]
+                  
+                )
+              ],
+            )
+            
           );
         });
          
@@ -65,7 +81,7 @@ class Recipe extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(20), //inner Padding
           decoration: BoxDecoration(
-            color: Colors.green,
+            color: ELEMENT,
             borderRadius: BorderRadius.circular(12),
           ),
           child: Row(
@@ -80,7 +96,7 @@ class Recipe extends StatelessWidget {
                 child: Container(
                   width: 25,
                   height: 25,
-                  color:  Colors.red[300],
+                  color:  DELETE,
                   child: Center(child: Text("X")),
                 ),
               ),

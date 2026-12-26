@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/utils/constants.dart';
+import 'package:flutter_application_1/constants/constants.dart';
 
 class DayData extends StatelessWidget {
   DateTime date;
@@ -15,7 +15,6 @@ class DayData extends StatelessWidget {
 
   DayData({super.key, required this.date, required this.eaten}){
     date = DateTime(date.year, date.month, date.day);
-    print("Eaten: $eaten");
     for(var food in eaten){
       if(food[0] == INGREDIENT){
         addValues(food[1]);

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/constants/visual.dart';
 import 'package:flutter_application_1/data/database.dart';
 import 'package:flutter_application_1/pages/foodPage.dart';
 import 'package:flutter_application_1/pages/homePage.dart';
@@ -35,7 +36,9 @@ class _MyAppState extends State<MyApp> {
       db.createInitialdata();
       db.updateFoodDatabase();
       db.updateGoalDatabase();
+      db.updateDayDatabase();
     }else{
+      db.updateDayDatabase();
       db.loadData();
     }
 
@@ -59,7 +62,7 @@ class _MyAppState extends State<MyApp> {
           ),
         ),
         bottomNavigationBar: NavigationBar(
-          backgroundColor: Colors.teal,
+          backgroundColor: BAR,
           destinations: [
             NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
             NavigationDestination(icon: Icon(Icons.list), label: 'Food'),

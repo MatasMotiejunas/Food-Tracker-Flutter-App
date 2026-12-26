@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/constants/visual.dart';
 import 'package:flutter_application_1/utils/IngList.dart';
-import 'package:flutter_application_1/utils/constants.dart';
+import 'package:flutter_application_1/constants/constants.dart';
 import 'package:flutter_application_1/utils/searchBar.dart';
 
 
@@ -60,11 +61,11 @@ class _InputRecipeState extends State<InputRecipe> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      backgroundColor: Colors.amberAccent,
+      backgroundColor: WINDOW,
       content: Container(
         height: 400,
         width: 250,
-        color: Colors.green,
+        color: WINDOW,
         child: Column(
           children: [
             MySearchBar(check: checkName),
@@ -91,7 +92,7 @@ class _InputRecipeState extends State<InputRecipe> {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 MaterialButton(
-                  color: Theme.of(context).primaryColor,
+                  color: BUTTON,
                   onPressed: () => widget.onSave(widget.isChecked, widget.weightControllers, widget.context),
                   child: Text("Save"),
                 ),
@@ -99,7 +100,7 @@ class _InputRecipeState extends State<InputRecipe> {
                 const SizedBox(width: 5),
 
                 MaterialButton(
-                  color: Theme.of(context).primaryColor,
+                  color: BUTTON,
                   onPressed: widget.onCancel,
                   child: Text("Cancel"),
                 ),

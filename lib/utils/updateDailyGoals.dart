@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/constants/visual.dart';
 
 class UpdateGoals extends StatelessWidget {
 
@@ -25,60 +26,66 @@ class UpdateGoals extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      backgroundColor: Colors.amberAccent,
+      backgroundColor: WINDOW,
       content: Container(
-        color: Colors.green,
+        color: WINDOW,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
 
-            Text("Calories"),
+            Text("Calories", style: TextStyle(fontWeight: FontWeight.bold)),
             //ingredient calories
             TextField(
               keyboardType: TextInputType.numberWithOptions(decimal: true),
               decoration: InputDecoration(
                 border: OutlineInputBorder(),
+                labelText: "Integer | Empty",
               ),
               controller: caloriesGoalController,
+              
             ),
 
-            Text("Protein"),
+            Text("Protein", style: TextStyle(fontWeight: FontWeight.bold)),
             //ingredient protein
             TextField(
               keyboardType: TextInputType.numberWithOptions(decimal: true),
               decoration: InputDecoration(
                 border: OutlineInputBorder(),
+                labelText: "Integer | Empty",
               ),
               controller: proteinGoalController,
             ),
 
-            Text("Fat"),
+            Text("Fat", style: TextStyle(fontWeight: FontWeight.bold)),
             //ingredient fat
             TextField(
               keyboardType: TextInputType.numberWithOptions(decimal: true),
               decoration: InputDecoration(
                 border: OutlineInputBorder(),
+                labelText: "Integer | Empty",
               ),
               controller: fatGoalController,
             ),
 
-            Text("Carbs"),
+            Text("Carbs", style: TextStyle(fontWeight: FontWeight.bold)),
             //ingredient carbs
             TextField(
               keyboardType: TextInputType.numberWithOptions(decimal: true),
               decoration: InputDecoration(
                 border: OutlineInputBorder(),
+                labelText: "Integer | Empty",
               ),
               controller: carbsGoalController,
             ),
 
 
-            Text("Fiber"),
+            Text("Fiber", style: TextStyle(fontWeight: FontWeight.bold)),
             //ingredient carbs
             TextField(
               keyboardType: TextInputType.numberWithOptions(decimal: true),
               decoration: InputDecoration(
                 border: OutlineInputBorder(),
+                labelText: "Integer | Empty",
               ),
               controller: fiberGoalController,
             ),
@@ -89,7 +96,7 @@ class UpdateGoals extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 MaterialButton(
-                  color: Theme.of(context).primaryColor,
+                  color: BUTTON,
                   onPressed: (){onSave(dialogContext);},
                   child: Text("Save"),
                 ),
@@ -97,7 +104,7 @@ class UpdateGoals extends StatelessWidget {
                 const SizedBox(width: 5),
 
                 MaterialButton(
-                  color: Theme.of(context).primaryColor,
+                  color: BUTTON,
                   onPressed: onCancel,
                   child: Text("Cancel"),
                 ),

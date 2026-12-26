@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/constants/visual.dart';
 
 //
 // Shows a Dialog for creating a new Ingredient
@@ -29,13 +30,13 @@ class InputIngredient extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      backgroundColor: Colors.amberAccent,
+      backgroundColor: WINDOW,
       content: Container(
-        color: Colors.green,
+        color: WINDOW,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
-            Text("Ingredient:"),
+            Text("Ingredient", style: TextStyle(fontWeight: FontWeight.bold)),
             //ingredient name
             TextField(
               decoration: InputDecoration(
@@ -45,53 +46,58 @@ class InputIngredient extends StatelessWidget {
               controller: nameController,
             ),
 
-            Text("Calories per 100g:"),
+            Text("Calories per 100g", style: TextStyle(fontWeight: FontWeight.bold)),
             //ingredient calories
             TextField(
               keyboardType: TextInputType.numberWithOptions(decimal: true),
               decoration: InputDecoration(
                 border: OutlineInputBorder(),
+                hintText: "Float | Empty for 0",
               ),
               controller: caloriesController,
             ),
 
-            Text("Protein per 100g:"),
+            Text("Protein per 100g", style: TextStyle(fontWeight: FontWeight.bold)),
             //ingredient protein
             TextField(
               keyboardType: TextInputType.numberWithOptions(decimal: true),
               decoration: InputDecoration(
                 border: OutlineInputBorder(),
+                hintText: "Float | Empty for 0",
               ),
               controller: proteinController,
             ),
 
-            Text("Fat per 100g:"),
+            Text("Fat per 100g", style: TextStyle(fontWeight: FontWeight.bold)),
             //ingredient fat
             TextField(
               keyboardType: TextInputType.numberWithOptions(decimal: true),
               decoration: InputDecoration(
                 border: OutlineInputBorder(),
+                hintText: "Float | Empty for 0",
               ),
               controller: fatController,
             ),
 
-            Text("Carbs per 100g:"),
+            Text("Carbs per 100g", style: TextStyle(fontWeight: FontWeight.bold)),
             //ingredient carbs
             TextField(
               keyboardType: TextInputType.numberWithOptions(decimal: true),
               decoration: InputDecoration(
                 border: OutlineInputBorder(),
+                hintText: "Float | Empty for 0",
               ),
               controller: carbsController,
             ),
 
 
-            Text("Fiber per 100g:"),
+            Text("Fiber per 100g", style: TextStyle(fontWeight: FontWeight.bold)),
             //ingredient carbs
             TextField(
               keyboardType: TextInputType.numberWithOptions(decimal: true),
               decoration: InputDecoration(
                 border: OutlineInputBorder(),
+                hintText: "Float | Empty for 0",
               ),
               controller: fiberController,
             ),
@@ -102,7 +108,7 @@ class InputIngredient extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 MaterialButton(
-                  color: Theme.of(context).primaryColor,
+                  color: BUTTON,
                   onPressed: onSave,
                   child: Text("Save"),
                 ),
@@ -110,7 +116,7 @@ class InputIngredient extends StatelessWidget {
                 const SizedBox(width: 5),
 
                 MaterialButton(
-                  color: Theme.of(context).primaryColor,
+                  color: BUTTON,
                   onPressed: onCancel,
                   child: Text("Cancel"),
                 ),
