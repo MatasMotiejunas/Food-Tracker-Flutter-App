@@ -26,7 +26,6 @@ class _MyAppState extends State<MyApp> {
   final myBox = Hive.box('myBox');
   Database db = Database();
   int currentPageIndex = 0;
-  final _navKeys = [GlobalKey<NavigatorState>(), GlobalKey<NavigatorState>()];
 
   //Initialising the Database if it`s the first time opening the app
   @override
@@ -38,7 +37,6 @@ class _MyAppState extends State<MyApp> {
       db.updateGoalDatabase();
       db.updateDayDatabase();
     }else{
-      db.updateDayDatabase();
       db.loadData();
     }
 

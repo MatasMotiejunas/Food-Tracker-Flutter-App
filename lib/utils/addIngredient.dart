@@ -31,100 +31,100 @@ class InputIngredient extends StatelessWidget {
   Widget build(BuildContext context) {
     return AlertDialog(
       backgroundColor: WINDOW,
-      content: Container(
-        color: WINDOW,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            Text("Ingredient", style: TextStyle(fontWeight: FontWeight.bold)),
-            //ingredient name
-            TextField(
-              decoration: InputDecoration(
-                border: OutlineInputBorder(), 
-                hintText: "Name",
-              ),
-              controller: nameController,
-            ),
+      content: SizedBox(
+        width: double.maxFinite,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
 
-            Text("Calories per 100g", style: TextStyle(fontWeight: FontWeight.bold)),
-            //ingredient calories
-            TextField(
-              keyboardType: TextInputType.numberWithOptions(decimal: true),
-              decoration: InputDecoration(
-                border: OutlineInputBorder(),
-                hintText: "Float | Empty for 0",
-              ),
-              controller: caloriesController,
-            ),
-
-            Text("Protein per 100g", style: TextStyle(fontWeight: FontWeight.bold)),
-            //ingredient protein
-            TextField(
-              keyboardType: TextInputType.numberWithOptions(decimal: true),
-              decoration: InputDecoration(
-                border: OutlineInputBorder(),
-                hintText: "Float | Empty for 0",
-              ),
-              controller: proteinController,
-            ),
-
-            Text("Fat per 100g", style: TextStyle(fontWeight: FontWeight.bold)),
-            //ingredient fat
-            TextField(
-              keyboardType: TextInputType.numberWithOptions(decimal: true),
-              decoration: InputDecoration(
-                border: OutlineInputBorder(),
-                hintText: "Float | Empty for 0",
-              ),
-              controller: fatController,
-            ),
-
-            Text("Carbs per 100g", style: TextStyle(fontWeight: FontWeight.bold)),
-            //ingredient carbs
-            TextField(
-              keyboardType: TextInputType.numberWithOptions(decimal: true),
-              decoration: InputDecoration(
-                border: OutlineInputBorder(),
-                hintText: "Float | Empty for 0",
-              ),
-              controller: carbsController,
-            ),
-
-
-            Text("Fiber per 100g", style: TextStyle(fontWeight: FontWeight.bold)),
-            //ingredient carbs
-            TextField(
-              keyboardType: TextInputType.numberWithOptions(decimal: true),
-              decoration: InputDecoration(
-                border: OutlineInputBorder(),
-                hintText: "Float | Empty for 0",
-              ),
-              controller: fiberController,
-            ),
-
-
-            //Save and Cancel Buttons
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                MaterialButton(
-                  color: BUTTON,
-                  onPressed: onSave,
-                  child: Text("Save"),
+                    Text("Ingredient", style: TextStyle(fontWeight: FontWeight.bold)),
+                    //ingredient name
+                    TextField(
+                      decoration: InputDecoration(
+                        border: OutlineInputBorder(), 
+                        hintText: "Name",
+                      ),
+                      controller: nameController,
+                    ),
+                  
+                    Text("Calories per 100g", style: TextStyle(fontWeight: FontWeight.bold)),
+                    //ingredient calories
+                    TextField(
+                      keyboardType: TextInputType.numberWithOptions(decimal: true),
+                      decoration: InputDecoration(
+                        border: OutlineInputBorder(),
+                        hintText: "Float | Empty for 0",
+                      ),
+                      controller: caloriesController,
+                    ),
+                  
+                    Text("Protein per 100g", style: TextStyle(fontWeight: FontWeight.bold)),
+                    //ingredient protein
+                    TextField(
+                      keyboardType: TextInputType.numberWithOptions(decimal: true),
+                      decoration: InputDecoration(
+                        border: OutlineInputBorder(),
+                        hintText: "Float | Empty for 0",
+                      ),
+                      controller: proteinController,
+                    ),
+                  
+                    Text("Fat per 100g", style: TextStyle(fontWeight: FontWeight.bold)),
+                    //ingredient fat
+                    TextField(
+                      keyboardType: TextInputType.numberWithOptions(decimal: true),
+                      decoration: InputDecoration(
+                        border: OutlineInputBorder(),
+                        hintText: "Float | Empty for 0",
+                      ),
+                      controller: fatController,
+                    ),
+                  
+                    Text("Carbs per 100g", style: TextStyle(fontWeight: FontWeight.bold)),
+                    //ingredient carbs
+                    TextField(
+                      keyboardType: TextInputType.numberWithOptions(decimal: true),
+                      decoration: InputDecoration(
+                        border: OutlineInputBorder(),
+                        hintText: "Float | Empty for 0",
+                      ),
+                      controller: carbsController,
+                    ),
+                  
+                  
+                    Text("Fiber per 100g", style: TextStyle(fontWeight: FontWeight.bold)),
+                    //ingredient carbs
+                    TextField(
+                      keyboardType: TextInputType.numberWithOptions(decimal: true),
+                      decoration: InputDecoration(
+                        border: OutlineInputBorder(),
+                        hintText: "Float | Empty for 0",
+                      ),
+                      controller: fiberController,
+                    ),
+                  ],
                 ),
-                
-                const SizedBox(width: 5),
-
-                MaterialButton(
-                  color: BUTTON,
-                  onPressed: onCancel,
-                  child: Text("Cancel"),
-                ),
-              ],
-            ),
-          ],
+              ),
+      
         ),
-      ),
+
+        //Save and Cancel Buttons
+        actions: [
+            MaterialButton(
+              color: BUTTON,
+              onPressed: onSave,
+              child: Text("Save"),
+            ),
+
+            MaterialButton(
+              color: BUTTON,
+              onPressed: onCancel,
+              child: Text("Cancel"),
+            ),
+        ]
     );
   }
 }

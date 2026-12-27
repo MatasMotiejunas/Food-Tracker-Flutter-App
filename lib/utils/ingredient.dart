@@ -46,7 +46,7 @@ class Ingredient extends StatelessWidget {
           );
         });},
       child: Padding(
-        padding: const EdgeInsets.all(25), //outter Padding
+        padding: const EdgeInsets.all(20), //outter Padding
         child: Container(
           padding: const EdgeInsets.all(20), //inner Padding
           decoration: BoxDecoration(

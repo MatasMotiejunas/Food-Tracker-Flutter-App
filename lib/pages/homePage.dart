@@ -223,32 +223,46 @@ class _HomePageState extends State<HomePage> {
 
             SizedBox(height: 20),
           
+            if(widget.db.caloriesGoal != 0) ...[
+              Text("Calories ${today.calories} / ${widget.db.caloriesGoal}"),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 5.0, horizontal: 16.0),
+                child: LinearProgressIndicator(value: today.calories/widget.db.caloriesGoal),
+              ),
+            ],
 
-            Text("Calories ${today.calories} / ${widget.db.caloriesGoal}"),
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 5.0, horizontal: 16.0),
-              child: LinearProgressIndicator(value: today.calories/widget.db.caloriesGoal),
-            ),
-            Text("Protein ${today.protein} / ${widget.db.proteinGoal}"),
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 5.0, horizontal: 16.0),
-              child: LinearProgressIndicator(value: today.protein/widget.db.proteinGoal),
-            ),            
-            Text("Fat ${today.fat} / ${widget.db.fatGoal}"),
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 5.0, horizontal: 16.0),
-              child: LinearProgressIndicator(value: today.fat/widget.db.fatGoal),
-            ),
-            Text("Carbs ${today.carbs} / ${widget.db.carbsGoal}"),
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 5.0, horizontal: 16.0),
-              child: LinearProgressIndicator(value: today.carbs/widget.db.carbsGoal),
-            ),
-            Text("Fiber ${today.fiber} / ${widget.db.fiberGoal}"),
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 5.0, horizontal: 16.0),
-              child: LinearProgressIndicator(value: today.fiber/widget.db.fiberGoal),
-            ),      
+            
+            if(widget.db.proteinGoal != 0) ...[
+              Text("Protein ${today.protein} / ${widget.db.proteinGoal}"),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 5.0, horizontal: 16.0),
+                child: LinearProgressIndicator(value: today.protein/widget.db.proteinGoal),
+              ),  
+            ],
+
+            if(widget.db.fatGoal != 0) ...[         
+              Text("Fat ${today.fat} / ${widget.db.fatGoal}"),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 5.0, horizontal: 16.0),
+                child: LinearProgressIndicator(value: today.fat/widget.db.fatGoal),
+              ),
+            ],
+
+            if(widget.db.carbsGoal != 0) ...[
+              Text("Carbs ${today.carbs} / ${widget.db.carbsGoal}"),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 5.0, horizontal: 16.0),
+                child: LinearProgressIndicator(value: today.carbs/widget.db.carbsGoal),
+              ),
+            ],
+              
+            if(widget.db.fiberGoal != 0) ...[
+              Text("Fiber ${today.fiber} / ${widget.db.fiberGoal}"),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 5.0, horizontal: 16.0),
+                child: LinearProgressIndicator(value: today.fiber/widget.db.fiberGoal),
+              ),     
+            ], 
             
 
             SizedBox(height: 10),

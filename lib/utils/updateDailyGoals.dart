@@ -27,92 +27,98 @@ class UpdateGoals extends StatelessWidget {
   Widget build(BuildContext context) {
     return AlertDialog(
       backgroundColor: WINDOW,
-      content: Container(
-        color: WINDOW,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-
-            Text("Calories", style: TextStyle(fontWeight: FontWeight.bold)),
-            //ingredient calories
-            TextField(
-              keyboardType: TextInputType.numberWithOptions(decimal: true),
-              decoration: InputDecoration(
-                border: OutlineInputBorder(),
-                labelText: "Integer | Empty",
-              ),
-              controller: caloriesGoalController,
-              
-            ),
-
-            Text("Protein", style: TextStyle(fontWeight: FontWeight.bold)),
-            //ingredient protein
-            TextField(
-              keyboardType: TextInputType.numberWithOptions(decimal: true),
-              decoration: InputDecoration(
-                border: OutlineInputBorder(),
-                labelText: "Integer | Empty",
-              ),
-              controller: proteinGoalController,
-            ),
-
-            Text("Fat", style: TextStyle(fontWeight: FontWeight.bold)),
-            //ingredient fat
-            TextField(
-              keyboardType: TextInputType.numberWithOptions(decimal: true),
-              decoration: InputDecoration(
-                border: OutlineInputBorder(),
-                labelText: "Integer | Empty",
-              ),
-              controller: fatGoalController,
-            ),
-
-            Text("Carbs", style: TextStyle(fontWeight: FontWeight.bold)),
-            //ingredient carbs
-            TextField(
-              keyboardType: TextInputType.numberWithOptions(decimal: true),
-              decoration: InputDecoration(
-                border: OutlineInputBorder(),
-                labelText: "Integer | Empty",
-              ),
-              controller: carbsGoalController,
-            ),
-
-
-            Text("Fiber", style: TextStyle(fontWeight: FontWeight.bold)),
-            //ingredient carbs
-            TextField(
-              keyboardType: TextInputType.numberWithOptions(decimal: true),
-              decoration: InputDecoration(
-                border: OutlineInputBorder(),
-                labelText: "Integer | Empty",
-              ),
-              controller: fiberGoalController,
-            ),
-
-
-            //Save and Cancel Buttons
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                MaterialButton(
-                  color: BUTTON,
-                  onPressed: (){onSave(dialogContext);},
-                  child: Text("Save"),
+      content: SizedBox(
+        width: double.maxFinite,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text("Calories", style: TextStyle(fontWeight: FontWeight.bold)),
+              //ingredient calories
+              TextField(
+                keyboardType: TextInputType.numberWithOptions(decimal: true),
+                decoration: InputDecoration(
+                  border: OutlineInputBorder(),
+                  labelText: "Integer | Empty",
                 ),
+                controller: caloriesGoalController,
                 
-                const SizedBox(width: 5),
+              ),
 
-                MaterialButton(
-                  color: BUTTON,
-                  onPressed: onCancel,
-                  child: Text("Cancel"),
+              Text("Protein", style: TextStyle(fontWeight: FontWeight.bold)),
+              //ingredient protein
+              TextField(
+                keyboardType: TextInputType.numberWithOptions(decimal: true),
+                decoration: InputDecoration(
+                  border: OutlineInputBorder(),
+                  labelText: "Integer | Empty",
                 ),
-              ],
-            ),
-          ],
+                controller: proteinGoalController,
+              ),
+
+              Text("Fat", style: TextStyle(fontWeight: FontWeight.bold)),
+              //ingredient fat
+              TextField(
+                keyboardType: TextInputType.numberWithOptions(decimal: true),
+                decoration: InputDecoration(
+                  border: OutlineInputBorder(),
+                  labelText: "Integer | Empty",
+                ),
+                controller: fatGoalController,
+              ),
+
+              Text("Carbs", style: TextStyle(fontWeight: FontWeight.bold)),
+              //ingredient carbs
+              TextField(
+                keyboardType: TextInputType.numberWithOptions(decimal: true),
+                decoration: InputDecoration(
+                  border: OutlineInputBorder(),
+                  labelText: "Integer | Empty",
+                ),
+                controller: carbsGoalController,
+              ),
+
+
+              Text("Fiber", style: TextStyle(fontWeight: FontWeight.bold)),
+              //ingredient carbs
+              TextField(
+                keyboardType: TextInputType.numberWithOptions(decimal: true),
+                decoration: InputDecoration(
+                  border: OutlineInputBorder(),
+                  labelText: "Integer | Empty",
+                ),
+                controller: fiberGoalController,
+              ),
+                    
+            ],
+          ),
         ),
+      
       ),
+
+        //Save and Cancel Buttons
+      actions: [
+            MaterialButton(
+              color: BUTTON,
+              onPressed: (){onSave(dialogContext);},
+              child: Text("Save"),
+            ),
+
+            MaterialButton(
+              color: BUTTON,
+              onPressed: onCancel,
+              child: Text("Cancel"),
+            ),
+      ]
     );
   }
 }
+
+
+
+
+
+
+

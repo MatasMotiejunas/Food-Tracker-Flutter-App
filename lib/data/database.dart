@@ -8,11 +8,11 @@ class Database {
   //Element: [date, [Ing/Rec (with weight), ...]]
   Map days = <DateTime, List>{};
 
-  int caloriesGoal = 2500;
-  int proteinGoal = 70;
-  int fatGoal = 100;
-  int carbsGoal = 300;
-  int fiberGoal = 30;
+  int caloriesGoal = 0;
+  int proteinGoal = 0;
+  int fatGoal = 0;
+  int carbsGoal = 0;
+  int fiberGoal = 0;
 
   final myBox = Hive.box('myBox');
 
@@ -33,6 +33,12 @@ class Database {
         ["Ingredient 2", 550.1, 15.0, 3.1, 27.0, 2.3, 80.5],
         ["Ingredient 3", 250.9, 5.2, 2.6, 3.0, 0.3, 22.5]]],
     ];
+
+    caloriesGoal = 2500;
+    proteinGoal = 90;
+    fatGoal = 70;
+    carbsGoal = 300;
+    fiberGoal = 30;
 
   }
 
