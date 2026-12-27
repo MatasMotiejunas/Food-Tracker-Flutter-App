@@ -122,7 +122,7 @@ class _HomePageState extends State<HomePage> {
       clearControllers();
     });
     Navigator.of(dialogContext).pop();
-    widget.db.updateFoodDatabase();
+    widget.db.updateGoalDatabase();
   }
 
 
